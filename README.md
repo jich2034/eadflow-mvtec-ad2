@@ -42,7 +42,7 @@
 
 ```text
 eadflow/
-├── README.md                      # プロジェクト概要・使い方・引き継ぎメモ
+├── README.md                      # プロジェクト概要・使い方
 ├── .gitignore                     # 大容量ファイル (.ckpt, .npy, data/) の除外設定
 ├── requirements.txt               # 必要ライブラリ一覧
 │
@@ -78,7 +78,7 @@ eadflow/
 
 ## 🚀 クイックスタート (Usage)
 
-すべてのコマンドは**プロジェクトルート（`eadflow/`）から `-m` オプション付きで実行**してください。
+すべてのコマンドは**プロジェクトルート（`eadflow-mvtec-ad2/`）から `-m` オプション付きで実行**してください。
 
 ### 1. 環境構築 (Installation)
 ```bash
