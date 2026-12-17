@@ -1,9 +1,9 @@
 # Multi-Scale EADFlow for High-Resolution Anomaly Detection (MVTec AD 2)
 
-![Python](https://shields.io)
-![PyTorch](https://shields.io)
-![Lightning](https://shields.io)
-![GPU](https://shields.io)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&logoColor=white)
+![Lightning](https://shields.io/badge/PyTorch%20Lightning-2.x-792EE5?logo=lightning&logoColor=white)
+![GPU](https://shields.io/badge/GPU-GTX%201050%20Ti%20(4GB)-76B900?logo=nvidia&logoColor=white)
 
 **Edge-Enhanced and Dual-Attention Normalizing Flow (EADFlow)** を基盤とした、超高解像度産業画像（`4224 × 1056 px`）向け軽量異常検知パイプラインです。  
 エントリークラス GPU（**VRAM 4GB**）環境下でも動作するよう設計されており、**MVTec AD 2 (`sheet_metal`)** における極細のひっかき傷検出および環境変動（照明変化・位置ズレ）への耐性を実現しています。
