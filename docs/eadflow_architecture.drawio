@@ -1,0 +1,88 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="arch-main" name="Network Architecture">
+    <mxGraphModel dx="720" dy="729" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;" value="&lt;b&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Multi-Scale EADFlow Network Architecture (Lightweight VGG16_GAP Backbone)&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="40" width="850" x="350" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="in" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;" value="&lt;b&gt;Input Patch&lt;/b&gt;&lt;br&gt;256 × 256 × 3&lt;br&gt;(Normalized RGB)" vertex="1">
+          <mxGeometry height="100" width="140" x="40" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="bb" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;startSize=30;rounded=1;strokeWidth=2;" value="&lt;b&gt;Backbone: VGG16_GAP (Frozen / eval)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="400" width="240" x="230" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" parent="bb" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" value="&lt;b&gt;Stage 1 (Layer 1-2)&lt;/b&gt;&lt;br&gt;Conv3×3 + BN + ReLU + Pool&lt;br&gt;128 × 128 × 64" vertex="1">
+          <mxGeometry height="80" width="200" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" parent="bb" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;" value="&lt;b&gt;Stage 2 (Layer 3-4)&lt;/b&gt;&lt;br&gt;Conv3×3 + BN + ReLU + Pool&lt;br&gt;&lt;b&gt;64 × 64 × 128&lt;/b&gt;" vertex="1">
+          <mxGeometry height="85" width="200" x="20" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="bb" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;" value="&lt;b&gt;Stage 3 (Layer 5-7)&lt;/b&gt;&lt;br&gt;Conv3×3 + BN + ReLU + Pool&lt;br&gt;&lt;b&gt;32 × 32 × 256&lt;/b&gt;" vertex="1">
+          <mxGeometry height="85" width="200" x="20" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="eb1" edge="1" parent="bb" source="s1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;strokeColor=#6c8ebf;" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb2" edge="1" parent="bb" source="s2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;strokeColor=#6c8ebf;" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ein" edge="1" parent="1" source="in" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="s1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;" value="&lt;b&gt;EADFlowNeck (128ch)&lt;/b&gt;&lt;br&gt;FDEAM (FFT Edge)&lt;br&gt;+ FLG Attention + BN2d" vertex="1">
+          <mxGeometry height="95" width="220" x="540" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" value="&lt;b&gt;FlowHead (128ch × 8)&lt;/b&gt;&lt;br&gt;Affine Coupling Layer&lt;br&gt;exp(2·tanh(s)) → z ~ N(0,1)" vertex="1">
+          <mxGeometry height="95" width="220" x="810" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="sc2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;" value="&lt;b&gt;Stage 2 Score Map&lt;/b&gt;&lt;br&gt;Σ z² (64×64 → 256×256)&lt;br&gt;Trim 32px → Stitch" vertex="1">
+          <mxGeometry height="80" width="180" x="1080" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;" value="&lt;b&gt;EADFlowNeck (256ch)&lt;/b&gt;&lt;br&gt;FDEAM (FFT Edge)&lt;br&gt;+ FLG Attention + BN2d" vertex="1">
+          <mxGeometry height="95" width="220" x="540" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" value="&lt;b&gt;FlowHead (256ch × 8)&lt;/b&gt;&lt;br&gt;Affine Coupling Layer&lt;br&gt;exp(2·tanh(s)) → z ~ N(0,1)" vertex="1">
+          <mxGeometry height="95" width="220" x="810" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="sc3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;" value="&lt;b&gt;Stage 3 Score Map&lt;/b&gt;&lt;br&gt;Σ z² (32×32 → 256×256)&lt;br&gt;Trim 32px → Stitch" vertex="1">
+          <mxGeometry height="80" width="180" x="1080" y="538" as="geometry" />
+        </mxCell>
+        <mxCell id="fuse" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=2;" value="&lt;b&gt;Multi-Scale Hybrid Fusion&lt;/b&gt;&lt;br&gt;0.5·(0.4·N₂ + 0.6·N₃) + 0.5·(N₂×N₃)&lt;br&gt;+ Gaussian Blur + Dynamic ROI" vertex="1">
+          <mxGeometry height="110" width="220" x="1060" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="out" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" value="&lt;b&gt;Defect Detection Output&lt;/b&gt;&lt;br&gt;Region Anomaly Energy&lt;br&gt;OK/NG + BBox + Mask" vertex="1">
+          <mxGeometry height="110" width="200" x="1330" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="s2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;strokeColor=#9673a6;" target="n2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="n2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;strokeColor=#82b366;" target="f2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="f2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;strokeColor=#d6b656;" target="sc2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="s3" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;strokeColor=#9673a6;" target="n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="n3" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;strokeColor=#82b366;" target="f3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="f3" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;strokeColor=#d6b656;" target="sc3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="sc2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;strokeColor=#d79b00;" target="fuse">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="sc3" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;strokeColor=#d79b00;" target="fuse">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="fuse" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;strokeColor=#b85450;" target="out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

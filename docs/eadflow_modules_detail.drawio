@@ -1,0 +1,92 @@
+<mxfile host="app.diagrams.net" version="24.0.0" type="device">
+  <diagram id="module-detail" name="Module Details">
+    <mxGraphModel dx="1450" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="880" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t_top" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;(A) EADFlowNeck Internal Structure (FDEAM + FLGAttention + BatchNorm2d)&lt;/font&gt;&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="800" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="nin" value="&lt;b&gt;VGG Feature&lt;/b&gt;&lt;br&gt;[B, C, H, W]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="160" width="120" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="fft" value="&lt;b&gt;2D Real FFT (rfft2)&lt;/b&gt;&lt;br&gt;Concat [Real, Imag]&lt;br&gt;[B, 2C, H, W/2+1]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="210" y="70" width="160" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="fconv" value="&lt;b&gt;Freq Conv 1×1&lt;/b&gt;&lt;br&gt;2C→2C + ReLU + 2C→2C" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="410" y="70" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ifft" value="&lt;b&gt;2D Inverse FFT&lt;/b&gt;&lt;br&gt;irfft2 → [B, C, H, W]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="620" y="70" width="150" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sgate" value="&lt;b&gt;Spatial Gate&lt;/b&gt;&lt;br&gt;Conv3×3 + Sigmoid → g" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="340" y="250" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ffuse" value="&lt;b&gt;FDEAM Output&lt;/b&gt;&lt;br&gt;x⊙g + x_ifft⊙(1-g)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="810" y="160" width="160" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="latt" value="&lt;b&gt;Local Attention&lt;/b&gt;&lt;br&gt;Conv1×1(C→C/4→C)+Sig" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="80" width="180" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="gatt" value="&lt;b&gt;Global Attention&lt;/b&gt;&lt;br&gt;GAP + Conv1×1 + Sig" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="245" width="180" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="flgsum" value="&lt;b&gt;FLG Sum&lt;/b&gt;&lt;br&gt;x⊙A_loc + x⊙A_glb" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="160" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="bn" value="&lt;b&gt;BatchNorm2d(C)&lt;/b&gt;&lt;br&gt;Scale Stabilization" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="160" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ne1" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="nin" target="fft"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ne2" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="fft" target="fconv"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ne3" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="fconv" target="ifft"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ne4" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="nin" target="sgate"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ne5" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="ifft" target="ffuse"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ne6" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="sgate" target="ffuse"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ne7" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="ffuse" target="latt"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ne8" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="ffuse" target="gatt"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ne9" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="latt" target="flgsum"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ne10" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="gatt" target="flgsum"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ne11" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="flgsum" target="bn"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="t_bot" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;(B) Bounded Affine Coupling Layer (1 Block of 8-Block FlowHead)&lt;/font&gt;&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="420" width="800" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cin" value="&lt;b&gt;Block Input x&lt;/b&gt;&lt;br&gt;[B, C, H, W]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="590" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cx1" value="&lt;b&gt;Split Half x₁&lt;/b&gt;&lt;br&gt;[B, C/2, H, W]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="220" y="490" width="140" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="cx2" value="&lt;b&gt;Split Half x₂&lt;/b&gt;&lt;br&gt;[B, C/2, H, W]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="220" y="700" width="140" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="csub" value="&lt;b&gt;Subnet (Zero-Init Last Conv)&lt;/b&gt;&lt;br&gt;Conv3×3(C/2→C/2) + ReLU + Conv3×3(C/2→C)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="420" y="575" width="250" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="cs" value="&lt;b&gt;Bounded Scale&lt;/b&gt;&lt;br&gt;s_c = 2.0 · tanh(s_raw)&lt;br&gt;scale = exp(s_c)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="730" y="545" width="180" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="ct" value="&lt;b&gt;Shift t&lt;/b&gt;&lt;br&gt;[B, C/2, H, W]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="730" y="645" width="180" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="cy2" value="&lt;b&gt;Affine Transform y₂&lt;/b&gt;&lt;br&gt;y₂ = x₂ ⊙ scale + t&lt;br&gt;log|det J| = Σ s_c" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="980" y="685" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cout" value="&lt;b&gt;Concat &amp;amp; Channel Flip&lt;/b&gt;&lt;br&gt;flip([x₁, y₂], dim=1)&lt;br&gt;→ Next Block / z" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="585" width="180" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="ce1" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="cin" target="cx1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce2" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="cin" target="cx2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce3" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="cx1" target="csub"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce4" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="cx1" target="cout"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce5" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="csub" target="cs"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce6" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="csub" target="ct"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce7" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="cx2" target="cy2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce8" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="cs" target="cy2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce9" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="ct" target="cy2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce10" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="cy2" target="cout"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
