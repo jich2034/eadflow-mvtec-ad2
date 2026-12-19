@@ -38,6 +38,12 @@ These are evaluation results for `test_public` (114 images total: including stan
 
 ---
 
+## Qualitative Detection Result (Visualization)
+
+Below is a detection example on `bad_003_regular.png` (`test_public`). Despite severe surface textures and boundary edges, the multi-scale pipeline isolates the micro-scratch cleanly in a single bounding box (`Regions: 1`).
+
+![Detection Result on bad_003_regular](docs/sample_bad_003_regular.png)
+
 ## Directory Structure
 
 ```text
@@ -68,6 +74,11 @@ eadflow/
 │   └── make_auroc_chart.py        # Generate a graph showing accuracy trends at each stage
 │
 └── docs/                          # Images for documentation and raw data for draw.io
+    ├── pipeline_diagram.png
+    ├── auroc_progression.png
+    ├── sample_bad_003_regular.png
+    ├── eadflow_architecture.drawio
+    └── eadflow_modules_detail.drawio
 ```
 
 ---
@@ -95,26 +106,26 @@ data/mvtec_ad_2/sheet_metal/
 ### 3. Training
 ```bash
 # Training for Stage 2 (fine-line scratch detection)
-python -m src.train.train_stage2_robust
+python -m src.train.train_stage2_robust.py
 
 # Training for Stage 3 (wide-area background suppression)
-python -m src.train.train_stage3_robust
+python -m src.train.train_stage3_robust.py
 ```
 
 ### 4. Inference, Multiscale Fusion, and Evaluation
 ```bash
 # 1. Select the best model by epoch (optional)
-python -m src.infer.select_best_ckpt
+python -m src.infer.select_best_ckpt.py
 
 # 2. Individual inference for each stage (outputs .npy files)
-python -m src.infer.predict
+python -m src.infer.predict.py
 
 # 3. Multiscale fusion and AUROC / AU-PRO / F1 evaluation
-python -m src.infer.fuse_and_evaluate
-python -m src.infer.eval_f1_metrics
+python -m src.infer.fuse_and_evaluate.py
+python -m src.infer.eval_f1_metrics.py
 
 # 4. Batch inference on unknown data (test_private) with CSV, masking, and red-box visualization output
-python -m src.infer.predict_test_private
+python -m src.infer.predict_test_private.py
 
 Translated with DeepL.com (free version)
 ```
