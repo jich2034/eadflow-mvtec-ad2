@@ -126,8 +126,6 @@ python -m src.infer.eval_f1_metrics.py
 
 # 4. Batch inference on unknown data (test_private) with CSV, masking, and red-box visualization output
 python -m src.infer.predict_test_private.py
-
-Translated with DeepL.com (free version)
 ```
 
 ---
