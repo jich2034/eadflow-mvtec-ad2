@@ -121,7 +121,7 @@ python -m src.infer.select_best_ckpt
 python -m src.infer.predict
 
 # 3. Multiscale fusion and AUROC / AU-PRO / F1 evaluation
-python -m src.infer.fuse_and_evaluate.py
+python -m src.infer.fuse_and_evaluate
 python -m src.infer.eval_f1_metrics
 
 # 4. Batch inference on unknown data (test_private) with CSV, masking, and red-box visualization output
