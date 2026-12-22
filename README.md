@@ -80,7 +80,6 @@ eadflow/
     |-- eadflow_architecture.drawio
     `-- eadflow_modules_detail.drawio
 ```
----
 
 ## Quick Start (Usage)
 
