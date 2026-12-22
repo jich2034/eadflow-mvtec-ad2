@@ -48,39 +48,37 @@ Below is a detection example on `bad_003_regular.png` (`test_public`). Despite s
 
 ```text
 eadflow/
-├── README.md                      # Project overview and usage instructions
-├── .gitignore                     # Settings to exclude large files (.ckpt, .npy, data/)
-├── requirements.txt               # List of required libraries
-│
-├── src/
-│   ├── __init__.py
-│   ├── model.py                   # Model structure definitions (VGG16_GAP, EADFlowNeck, FlowHead, ThermalGuard)
-│   │
-│   ├── train/
-│   │   ├── __init__.py
-│   │   ├── train_stage2_robust.py # Stage 2 (128ch) Robust Training (Best: epoch=01)
-│   │   └── train_stage3_robust.py # Stage 3 (256ch) Robust Training (Best: epoch=02)
-│   │
-│   └── infer/
-│       ├── __init__.py
-│       ├── select_best_ckpt.py    # Comparison and selection of checkpoints by epoch
-│       ├── predict.py             # Single-stage high-resolution patch inference (outputs .npy files)
-│       ├── fuse_and_evaluate.py   # Multiscale fusion & AUROC/AU-PRO calculation
-│       ├── eval_f1_metrics.py     # Image / Pixel F1-score & F1-max evaluation
-│       └── predict_test_private.py # Batch inference on unknown data (test_private); outputs CSV, masks, and red boxes
-│
-├── tools/                         # Scripts for generating figures and charts for slides and papers
-│   ├── make_pipeline_diagram.py   # Generate an overall system flowchart
-│   └── make_auroc_chart.py        # Generate a graph showing accuracy trends at each stage
-│
-└── docs/                          # Images for documentation and raw data for draw.io
-    ├── pipeline_diagram.png
-    ├── auroc_progression.png
-    ├── sample_bad_003_regular.png
-    ├── eadflow_architecture.drawio
-    └── eadflow_modules_detail.drawio
-```
-
+|-- README.md                       # Project overview and usage instructions
+|-- .gitignore                      # Settings to exclude large files (.ckpt, .npy, data/)
+|-- requirements.txt                # List of required libraries
+|
+|-- src/
+|   |-- __init__.py
+|   |-- model.py                    # Model structure definitions (VGG16_GAP, EADFlowNeck, FlowHead, ThermalGuard)
+|   |
+|   |-- train/
+|   |   |-- __init__.py
+|   |   |-- train_stage2_robust.py  # Stage 2 (128ch) Robust Training (Best: epoch=01)
+|   |   `-- train_stage3_robust.py  # Stage 3 (256ch) Robust Training (Best: epoch=02)
+|   |
+|   `-- infer/
+|       |-- __init__.py
+|       |-- select_best_ckpt.py     # Comparison and selection of checkpoints by epoch
+|       |-- predict.py              # Single-stage high-resolution patch inference (outputs .npy files)
+|       |-- fuse_and_evaluate.py    # Multiscale fusion & AUROC/AU-PRO calculation
+|       |-- eval_f1_metrics.py      # Image / Pixel F1-score & F1-max evaluation
+|       `-- predict_test_private.py # Batch inference on unknown data (test_private); outputs CSV, masks, and red boxes
+|
+|-- tools/                          # Scripts for generating figures and charts for slides and papers
+|   |-- make_pipeline_diagram.py    # Generate an overall system flowchart
+|   `-- make_auroc_chart.py         # Generate a graph showing accuracy trends at each stage
+|
+`-- docs/                           # Images for documentation and raw data for draw.io
+    |-- pipeline_diagram.png
+    |-- auroc_progression.png
+    |-- sample_bad_003_regular.png
+    |-- eadflow_architecture.drawio
+    `-- eadflow_modules_detail.drawio
 ---
 
 ## Quick Start (Usage)
@@ -98,9 +96,9 @@ pip install -r requirements.txt
 Set up the MVTec AD 2 `sheet_metal` dataset with the following structure:
 ```text
 data/mvtec_ad_2/sheet_metal/
-├── train/good/
-├── test_public/
-└── test_private/
+|-- train/good/
+|-- test_public/
+`-- test_private/
 ```
 
 ### 3. Training
